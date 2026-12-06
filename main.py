@@ -15,6 +15,10 @@ JOKE = (
 
 
 def main() -> None:
+    # The gate refuses anything outside 1-280 characters or only whitespace,
+    # so fail loudly here instead of shipping an entry the judge never sees.
+    if not 1 <= len(JOKE) <= 280 or not JOKE.strip():
+        raise SystemExit(f"joke is {len(JOKE)} characters; gate needs 1-280")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
